@@ -22,7 +22,7 @@ Validation framework is used in two different ways:
 
 # How to Onboard to Validation Framework
 
-Onboarding to validation framework is straight forward. You will need to create a new GitHub action workflow as that will call [validate-domain-library.yml](https://github.com/pytorch/builder/blob/main/.github/workflows/validate-domain-library.yml) workflow. Here is an example taken from torchrec repo:
+Onboarding to validation framework is straight forward. You will need to create a new GitHub action workflow as that will call [validate-domain-library.yml](https://github.com/pytorch/builder/blob/main/.github/workflows/validate-domain-library.yml) workflow. Here is an example taken from TorchRec repo:
 
 ```
 name: Validate binaries
