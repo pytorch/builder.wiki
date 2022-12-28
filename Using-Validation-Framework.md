@@ -16,15 +16,13 @@ Validation framework is used to smoke test and validate PyTorch and Domain libra
 
 Validation framework is used in two different ways:
 
-- Nightly Validation of PyTorch, TorchAudio, TorchVision as one ecosystem. Using same instructions as in [get started page](https://pytorch.org/get-started/locally/). These workflows are implemented in [validate-binaries.yml](https://github.com/pytorch/builder/blob/main/.github/workflows/validate-binaries.yml) and are used for nightly and release validation.
+- Nightly Validation of PyTorch, TorchAudio, TorchVision as one ecosystem. Using same instructions as in [get started page](https://pytorch.org/get-started/locally/). These workflows are implemented in [validate-binaries.yml](https://github.com/pytorch/builder/blob/main/.github/workflows/validate-binaries.yml) and are used for nightly and release validation by PyTorchDev infra team.
 
-- Standalone Domain Library validation. Currently implemented for TorchText and TorchRec domain libaries and use
+- Standalone Domain Library validation. Currently implemented for [TorchText](https://github.com/pytorch/text/) and [TorchRec](https://github.com/pytorch/torchrec/) domain libraries. This is completely customized way of using validation framework and in theory this approach can be used to validate any project within PyTorch organization. Please see onboarding documentation if you are interested in start using the Validation Framework.
 
 # Binary build matrix
 
 Binary build matrix contains current configuration that is supported by PyTorch core and domain libraries. Binaries build matrix is generated using the following workflow: [generate_binary_build_matrix.yml](https://github.com/pytorch/test-infra/blob/main/.github/workflows/generate_binary_build_matrix.yml). For additional details refer to documentation [here](https://github.com/pytorch/test-infra/wiki/Using-Nova-Reusable-Build-Workflows#generate-the-build-matrix)
-
-The oputput of the workflow above is JSON 
 
 Currently Following CUDA and Python configurations are supported:
 
@@ -42,3 +40,20 @@ Currently Following CUDA and Python configurations are supported:
 | 3.10 | Supported on Conda and Pip |
 | 3.11 | Supported on Pip only |
 
+
+The output of the Generate workflow workflow is a JSON array of entires which contain basic information needed to install and test the package. Following fields are supported:
+```
+{
+"python_version": "3.7", 
+"gpu_arch_type": "cuda", 
+"gpu_arch_version": "11.7", 
+"desired_cuda": "cu117", 
+"container_image": "pytorch/manylinux-builder:cuda11.7", 
+"package_type": "wheel", 
+"build_name": "wheel-py3_7-cuda11_7", 
+"validation_runner": "windows.8xlarge.nvidia.gpu", 
+"installation": "pip3 install --pre torch torchvision torchaudio --extra-index-url https://download.pytorch.org/whl/nightly/cu117", "channel": "nightly", 
+"upload_to_base_bucket": "no", 
+"stable_version": "1.13.1"
+}
+```
