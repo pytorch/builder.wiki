@@ -20,7 +20,7 @@ Validation framework is used in two different ways:
 
 - Standalone Domain Library validation. Currently implemented for [TorchText](https://github.com/pytorch/text/) and [TorchRec](https://github.com/pytorch/torchrec/) domain libraries. This is completely customized way of using validation framework and in theory this approach can be used to validate any project within PyTorch organization. Please see onboarding documentation if you are interested in start using the Validation Framework.
 
-# How to Onboard to Validation Framework
+# How to Onboard to Validation Framework 
 
 Onboarding to validation framework is straight forward. You will need to create the following:
 1) New GitHub action workflow that will run the validation. This workflow should call [validate-domain-library.yml](https://github.com/pytorch/builder/blob/main/.github/workflows/validate-domain-library.yml) workflow. 
