@@ -22,7 +22,7 @@ Validation framework is used in two different ways:
 
 # How to Onboard to Validation Framework
 
-Onboarding to validation framework is straight forward. You will need to create the following
+Onboarding to validation framework is straight forward. You will need to create the following:
 1) New GitHub action workflow that will run the validation. This workflow should call [validate-domain-library.yml](https://github.com/pytorch/builder/blob/main/.github/workflows/validate-domain-library.yml) workflow. 
 2) New script that will perform installation of your package and smoke testing.
 3) Optional new GitHUb action workflow that will run validation on nightly basis. 
@@ -95,6 +95,42 @@ os: Operating System to run tests on. We support following: linux, windows, maco
 channel: Channel to use nightly, test, release
 repository: Which repository you are calling validate workflow from
 smoke_test: Script that should install the binary and perform validation. This is your local bash shell script.  
+```
+
+Here is the smoke test script from [TorchText](https://github.com/pytorch/text/edit/main/.github/scripts/validate_binaries.sh):
+
+```
+#!/usr/bin/env bash
+set -ex
+
+if [[ ${TARGET_OS} == 'windows' ]]; then
+    source /c/Jenkins/Miniconda3/etc/profile.d/conda.sh
+else
+    eval "$(conda shell.bash hook)"
+fi
+
+conda create -y -n ${ENV_NAME} python=${DESIRED_PYTHON} numpy
+conda activate ${ENV_NAME}
+export CONDA_CHANNEL="pytorch"
+export PIP_DOWNLOAD_URL="https://download.pytorch.org/whl/cpu"
+export TEXT_PIP_PREFIX=""
+
+if [[ ${CHANNEL} = 'nightly' ]]; then
+    export TEXT_PIP_PREFIX="--pre"
+    export PIP_DOWNLOAD_URL="https://download.pytorch.org/whl/nightly/cpu"
+    export CONDA_CHANNEL="pytorch-nightly"
+elif [[ ${CHANNEL} = 'test' ]]; then
+    export PIP_DOWNLOAD_URL="https://download.pytorch.org/whl/test/cpu"
+    export CONDA_CHANNEL="pytorch-test"
+fi
+
+if [[ ${PACKAGE_TYPE} = 'conda' ]]; then
+    conda install -y torchtext pytorch -c ${CONDA_CHANNEL}
+else
+    pip install ${TEXT_PIP_PREFIX} torchtext torch --extra-index-url ${PIP_DOWNLOAD_URL}
+fi
+
+python  ./test/smoke_tests/smoke_tests.py
 ```
 
 # Binary build matrix
