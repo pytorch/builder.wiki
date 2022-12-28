@@ -22,7 +22,7 @@ Validation framework is used in two different ways:
 
 # How to Onboard to Validation Framework
 
-Onboarding to validation framework is straight forward. You will need to create a new GitHub action workflow as that will call [validate-domain-library.yml](https://github.com/pytorch/builder/blob/main/.github/workflows/validate-domain-library.yml) workflow. Here is an example taken from TorchRec repo:
+Onboarding to validation framework is straight forward. You will need to create a new GitHub action workflow as that will call [validate-domain-library.yml](https://github.com/pytorch/builder/blob/main/.github/workflows/validate-domain-library.yml) workflow. Here is an example taken from TorchText repo:
 
 ```
 name: Validate binaries
@@ -31,10 +31,14 @@ on:
   workflow_call:
     inputs:
       channel:
-        description: "Channel to use (nightly, release)"
+        description: "Channel to use (nightly, test, release, all)"
         required: false
         type: string
         default: release
+      os:
+        description: "Operating system to generate for (linux, windows, macos, macos-arm64)"
+        required: true
+        type: string
       ref:
         description: 'Reference to checkout, defaults to empty'
         default: ""
@@ -43,12 +47,24 @@ on:
   workflow_dispatch:
     inputs:
       channel:
-        description: "Channel to use (nightly, release)"
+        description: "Channel to use (nightly, test, release, all)"
         required: true
         type: choice
         options:
           - release
           - nightly
+          - test
+          - all
+      os:
+        description: "Operating system to generate for (linux, windows, macos)"
+        required: true
+        type: choice
+        default: all
+        options:
+          - windows
+          - linux
+          - macos
+          - all
       ref:
         description: 'Reference to checkout, defaults to empty'
         default: ""
@@ -59,12 +75,21 @@ jobs:
   validate-binaries:
     uses: pytorch/builder/.github/workflows/validate-domain-library.yml@main
     with:
-      package_type: "wheel"
-      os: "linux"
+      package_type: "conda,wheel"
+      os: ${{ inputs.os }}
       channel: ${{ inputs.channel }}
-      repository: "pytorch/torchrec"
+      repository: "pytorch/text"
       smoke_test: "./.github/scripts/validate_binaries.sh"
-      with_cuda: enable
+
+```
+
+Following inputs are currently supported. 
+```
+package_type: This is package type that you intend to test. We support following package types: conda, wheel, libtorch, all
+os: Operating System to run tests on. We support following: linux, windows, macos, macos-arm64
+channel: Channel to use nightly, test, release
+repository: Which repository you are calling validate workflow from
+smoke_test: Script that should install the binary and perform validation. This is your local bash shell script.  
 ```
 
 # Binary build matrix
