@@ -27,7 +27,8 @@ Onboarding to validation framework is straight forward. You will need to create 
 2) New script that will perform installation of your package and smoke testing.
 3) Optional new GitHUb action workflow that will run validation on nightly basis. 
 
-Here is an example taken from TorchText repo:
+
+Following is the GitHub action workflow from TorchText repo:
 
 ```
 name: Validate binaries
@@ -97,7 +98,7 @@ repository: Which repository you are calling validate workflow from
 smoke_test: Script that should install the binary and perform validation. This is your local bash shell script.  
 ```
 
-Here is the smoke test script from [TorchText](https://github.com/pytorch/text/edit/main/.github/scripts/validate_binaries.sh):
+Following is [validate_binaries.sh](https://github.com/pytorch/text/edit/main/.github/scripts/validate_binaries.sh) from TorchText repo:
 
 ```
 #!/usr/bin/env bash
@@ -132,6 +133,38 @@ fi
 
 python  ./test/smoke_tests/smoke_tests.py
 ```
+
+Finally if you want to run the workflow on nightly basis add [validate-nightly-binaries.yml](https://github.com/pytorch/text/blob/main/.github/workflows/validate-nightly-binaries.yml) workflow.
+
+``
+# Scheduled validation of the nightly binaries
+name: cron
+
+on:
+  schedule:
+    # At 5:30 pm UTC (7:30 am PDT)
+    - cron: "30 17 * * *"
+  # Have the ability to trigger this job manually through the API
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - .github/workflows/validate-nightly-binaries.yml
+      - .github/workflows/validate-binaries.yml
+      - .github/scripts/validate-binaries.sh
+  pull_request:
+    paths:
+      - .github/workflows/validate-nightly-binaries.yml
+      - .github/workflows/validate-binaries.yml
+      - .github/scripts/validate-binaries.sh
+jobs:
+  nightly:
+    uses: ./.github/workflows/validate-binaries.yml
+    with:
+      channel: nightly
+      os: all
+``
 
 # Binary build matrix
 
