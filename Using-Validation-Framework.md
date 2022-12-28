@@ -166,6 +166,8 @@ jobs:
       os: all
 ```
 
+Additionally you can refer to TorchRec repo for additional onboarding examples. [validate-binaries.yml](https://github.com/pytorch/torchrec/blob/main/.github/workflows/validate-binaries.yml), [validate_binaries.sh](https://github.com/pytorch/torchrec/blob/main/.github/scripts/validate_binaries.sh) and [validate-nightly-binaries.yml](https://github.com/pytorch/torchrec/blob/main/.github/workflows/validate-nightly-binaries.yml)
+
 # Binary build matrix
 
 Binary build matrix contains current configuration that is supported by PyTorch core and domain libraries. Binaries build matrix is generated using the following workflow: [generate_binary_build_matrix.yml](https://github.com/pytorch/test-infra/blob/main/.github/workflows/generate_binary_build_matrix.yml). For additional details refer to documentation [here](https://github.com/pytorch/test-infra/wiki/Using-Nova-Reusable-Build-Workflows#generate-the-build-matrix)
