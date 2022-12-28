@@ -52,7 +52,8 @@ The output of the Generate workflow workflow is a JSON array of entires which co
 "package_type": "wheel", 
 "build_name": "wheel-py3_7-cuda11_7", 
 "validation_runner": "windows.8xlarge.nvidia.gpu", 
-"installation": "pip3 install --pre torch torchvision torchaudio --extra-index-url https://download.pytorch.org/whl/nightly/cu117", "channel": "nightly", 
+"installation": "pip3 install --pre torch torchvision torchaudio --extra-index-url https://download.pytorch.org/whl/nightly/cu117", 
+"channel": "nightly", 
 "upload_to_base_bucket": "no", 
 "stable_version": "1.13.1"
 }
