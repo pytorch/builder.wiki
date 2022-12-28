@@ -20,6 +20,53 @@ Validation framework is used in two different ways:
 
 - Standalone Domain Library validation. Currently implemented for [TorchText](https://github.com/pytorch/text/) and [TorchRec](https://github.com/pytorch/torchrec/) domain libraries. This is completely customized way of using validation framework and in theory this approach can be used to validate any project within PyTorch organization. Please see onboarding documentation if you are interested in start using the Validation Framework.
 
+# How to Onboard to Validation Framework
+
+Onboarding to validation framework is straight forward. You will need to create a new GitHub action workflow as that will call [validate-domain-library.yml](https://github.com/pytorch/builder/blob/main/.github/workflows/validate-domain-library.yml) workflow. Here is an example taken from torchrec repo:
+
+```
+name: Validate binaries
+
+on:
+  workflow_call:
+    inputs:
+      channel:
+        description: "Channel to use (nightly, release)"
+        required: false
+        type: string
+        default: release
+      ref:
+        description: 'Reference to checkout, defaults to empty'
+        default: ""
+        required: false
+        type: string
+  workflow_dispatch:
+    inputs:
+      channel:
+        description: "Channel to use (nightly, release)"
+        required: true
+        type: choice
+        options:
+          - release
+          - nightly
+      ref:
+        description: 'Reference to checkout, defaults to empty'
+        default: ""
+        required: false
+        type: string
+
+jobs:
+  validate-binaries:
+    uses: pytorch/builder/.github/workflows/validate-domain-library.yml@main
+    with:
+      package_type: "wheel"
+      os: "linux"
+      channel: ${{ inputs.channel }}
+      repository: "pytorch/torchrec"
+      smoke_test: "./.github/scripts/validate_binaries.sh"
+      with_cuda: enable
+```
+
 # Binary build matrix
 
 Binary build matrix contains current configuration that is supported by PyTorch core and domain libraries. Binaries build matrix is generated using the following workflow: [generate_binary_build_matrix.yml](https://github.com/pytorch/test-infra/blob/main/.github/workflows/generate_binary_build_matrix.yml). For additional details refer to documentation [here](https://github.com/pytorch/test-infra/wiki/Using-Nova-Reusable-Build-Workflows#generate-the-build-matrix)
