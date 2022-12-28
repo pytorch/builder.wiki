@@ -136,7 +136,7 @@ python  ./test/smoke_tests/smoke_tests.py
 
 Finally if you want to run the workflow on nightly basis add [validate-nightly-binaries.yml](https://github.com/pytorch/text/blob/main/.github/workflows/validate-nightly-binaries.yml) workflow.
 
-``
+```
 # Scheduled validation of the nightly binaries
 name: cron
 
@@ -164,7 +164,7 @@ jobs:
     with:
       channel: nightly
       os: all
-``
+```
 
 # Binary build matrix
 
