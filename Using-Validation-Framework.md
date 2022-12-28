@@ -173,8 +173,8 @@ Additionally you can refer to TorchRec repo for additional onboarding examples. 
 
 | Operating System | Type | GPUs |  GPU Memory (GB) | vCPU | Memory (GiB) | details |
 | --- | --- | --- | --- | --- | --- | --- |
-| Linux CPU | p3.2xlarge | 1 Tesla V100 | 16 | 8 | 61 |  Windows 2019 |
-| Linux GPU | p3.2xlarge | 1 Tesla V100 | 16 | 8 | 61 |  Windows 2019 |
+| Linux CPU | c5.2xlarge | NA | NA | 8 | 16 | Docker and CentOS 7 |
+| Linux GPU | g3.4xlarge | 1  | 8 | 16 | 122 |  Docker and CentOS 7  |
 | Windows CPU | c5d.4xlarge | NA | NA | 16 | 32 | Windows 2019 |
 | Windows GPU | p3.2xlarge | 1 Tesla V100 | 16 | 8 | 61 |  Windows 2019 |
 
