@@ -22,7 +22,12 @@ Validation framework is used in two different ways:
 
 # How to Onboard to Validation Framework
 
-Onboarding to validation framework is straight forward. You will need to create a new GitHub action workflow as that will call [validate-domain-library.yml](https://github.com/pytorch/builder/blob/main/.github/workflows/validate-domain-library.yml) workflow. Here is an example taken from TorchText repo:
+Onboarding to validation framework is straight forward. You will need to create the following
+1) New GitHub action workflow that will run the validation. This workflow should call [validate-domain-library.yml](https://github.com/pytorch/builder/blob/main/.github/workflows/validate-domain-library.yml) workflow. 
+2) New script that will perform installation of your package and smoke testing.
+3) Optional new GitHUb action workflow that will run validation on nightly basis. 
+
+Here is an example taken from TorchText repo:
 
 ```
 name: Validate binaries
