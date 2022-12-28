@@ -168,6 +168,17 @@ jobs:
 
 Additionally you can refer to TorchRec repo for additional onboarding examples. [validate-binaries.yml](https://github.com/pytorch/torchrec/blob/main/.github/workflows/validate-binaries.yml), [validate_binaries.sh](https://github.com/pytorch/torchrec/blob/main/.github/scripts/validate_binaries.sh) and [validate-nightly-binaries.yml](https://github.com/pytorch/torchrec/blob/main/.github/workflows/validate-nightly-binaries.yml)
 
+# Instance type and Operating System details used in validation
+
+
+| Operating System | Type | GPUs |  GPU Memory (GB) | vCPU | Memory (GiB) | details |
+| --- | --- | --- | --- | --- | --- | --- |
+| Linux CPU | p3.2xlarge | 1 Tesla V100 | 16 | 8 | 61 |  Windows 2019 |
+| Linux GPU | p3.2xlarge | 1 Tesla V100 | 16 | 8 | 61 |  Windows 2019 |
+| Windows CPU | c5d.4xlarge | NA | NA | 16 | 32 | Windows 2019 |
+| Windows GPU | p3.2xlarge | 1 Tesla V100 | 16 | 8 | 61 |  Windows 2019 |
+
+
 # Binary build matrix
 
 Binary build matrix contains current configuration that is supported by PyTorch core and domain libraries. Binaries build matrix is generated using the following workflow: [generate_binary_build_matrix.yml](https://github.com/pytorch/test-infra/blob/main/.github/workflows/generate_binary_build_matrix.yml). For additional details refer to documentation [here](https://github.com/pytorch/test-infra/wiki/Using-Nova-Reusable-Build-Workflows#generate-the-build-matrix)
