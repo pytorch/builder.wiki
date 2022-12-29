@@ -96,6 +96,7 @@ os: Operating System to run tests on. We support following: linux, windows, maco
 channel: Channel to use nightly, test, release
 repository: Which repository you are calling validate workflow from
 smoke_test: Script that should install the binary and perform validation. This is your local bash shell script.  
+with_cuda: enable/disable This is optional parameter to include cuda builds
 ```
 
 Following is [validate_binaries.sh](https://github.com/pytorch/text/edit/main/.github/scripts/validate_binaries.sh) from TorchText repo:
