@@ -20,6 +20,8 @@ Validation framework is used in two different ways:
 
 - Standalone Domain Library validation. Currently implemented for [TorchText](https://github.com/pytorch/text/) and [TorchRec](https://github.com/pytorch/torchrec/) domain libraries. This is completely customized way of using validation framework and in theory this approach can be used to validate any project within PyTorch organization. Please see [how to onboard to Validation Framework](https://github.com/pytorch/builder/wiki/Using-Validation-Framework#how-to-onboard-to-validation-framework) if you are interested in start using it.
 
+- Using validation framework to automate deployment and validation of [Pytorch Getting Started page](https://pytorch.org/get-started/locally/)
+
 # How to Onboard to Validation Framework 
 
 Onboarding to validation framework is straight forward. You will need to create the following:
@@ -216,3 +218,5 @@ The output of the Generate workflow workflow is a JSON array of entires which co
 "stable_version": "1.13.1"
 }
 ```
+
+# Validation framework 
