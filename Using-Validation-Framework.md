@@ -171,8 +171,6 @@ Additionally you can refer to TorchRec repo for additional onboarding examples. 
 
 # Instance type and Operating System details used in validation
 
-
-
 | Operating System | Type | GPUs |  GPU Memory (GB) | vCPU | Memory (GiB) | details |
 | --- | --- | --- | --- | --- | --- | --- |
 | Linux CPU | c5.2xlarge | NA | NA | 8 | 16 | Docker and CentOS 7 |
@@ -181,9 +179,6 @@ Additionally you can refer to TorchRec repo for additional onboarding examples. 
 | Windows GPU | p3.2xlarge | 1 Tesla V100 | 16 | 8 | 61 |  Windows 2019 |
 | MacOS x86 | NA | NA | NA | 3 | 14 | MacOS 12.6.2 |
 | MacOS arm64 | mac2.metal | NA| NA | 8 | 16 |  MacOS 12.4 |
-
-  
-
 
 # Binary build matrix
 
@@ -203,7 +198,8 @@ Currently Following CUDA and Python configurations are supported:
 | 3.11 | Supported on Pip only |
 
 
-The output of the Generate workflow workflow is a JSON array of entires which contain basic information needed to install and test the package. Following fields are supported:
+The output of the Generate workflow workflow is a JSON array of entires which contain basic information needed to install and test the package. Following is a sample output:
+
 ```
 {
 "python_version": "3.7", 
