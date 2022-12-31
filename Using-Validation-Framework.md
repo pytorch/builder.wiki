@@ -219,4 +219,16 @@ The output of the Generate workflow workflow is a JSON array of entires which co
 }
 ```
 
-# Validation framework 
+# Using validation framework for nightly and release validation
+
+We have setup following workflows that run [nightly](https://github.com/pytorch/builder/blob/main/.github/workflows/validate-nightly-binaries.yml) and [release](https://github.com/pytorch/builder/blob/main/.github/workflows/validate-release-binaries.yml) validation and executed on a daily basis. Both of these workflows call [validate binary](https://github.com/pytorch/builder/blob/main/.github/workflows/validate-binaries.yml) workflow that does the validation using the full supported binary matrix. The [validate binary](https://github.com/pytorch/builder/blob/main/.github/workflows/validate-binaries.yml) workflow can also be triggered manually on-demand from [Github Action page](https://github.com/pytorch/builder/actions/workflows/validate-binaries.yml)
+
+During the validation we use installation instructions provided by binary matrix. The validation is executed for [PyTorch](https://github.com/pytorch/pytorch), [TorchVision](https://github.com/pytorch/vision) and [TorchAudio](https://github.com/pytorch/audio) and following checks are performed:
+
+- For nightly validation check that date on the packages is within Nightly Allowed delta(3 days)
+- CUDA version matches for all 3 packages and matches with desired_cuda version from the matrix
+- Smoke test all 3 packages. 
+- If is CUDA enabled, run some CUDA smoke tests.
+- Run additional check binary script for for Linux packages
+
+The results of the tests are be visualized on the [HUD](https://hud.pytorch.org/hud/pytorch/builder/main)
