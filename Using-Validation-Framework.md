@@ -18,7 +18,7 @@ Validation framework is used in two different ways:
 
 - Nightly Validation of PyTorch, TorchAudio, TorchVision as one ecosystem. Using same instructions as in [get started page](https://pytorch.org/get-started/locally/). These workflows are implemented in [validate-binaries.yml](https://github.com/pytorch/builder/blob/main/.github/workflows/validate-binaries.yml) and are used for nightly and release validation by PyTorchDev infra team.
 
-- Standalone Domain Library validation. Currently implemented for [TorchText](https://github.com/pytorch/text/) and [TorchRec](https://github.com/pytorch/torchrec/) domain libraries. This is completely customized way of using validation framework and in theory this approach can be used to validate any project within PyTorch organization. Please see onboarding documentation if you are interested in start using the Validation Framework.
+- Standalone Domain Library validation. Currently implemented for [TorchText](https://github.com/pytorch/text/) and [TorchRec](https://github.com/pytorch/torchrec/) domain libraries. This is completely customized way of using validation framework and in theory this approach can be used to validate any project within PyTorch organization. Please see [how to onboard to Validation Framework](https://github.com/pytorch/builder/wiki/Using-Validation-Framework#how-to-onboard-to-validation-framework) if you are interested in start using it.
 
 # How to Onboard to Validation Framework 
 
